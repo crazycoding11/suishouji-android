@@ -1,0 +1,6 @@
+node_modules
+.local-toolchain
+android/.gradle
+android/build
+android/app/build
+dist

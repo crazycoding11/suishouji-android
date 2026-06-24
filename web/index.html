@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4efe6" />
+    <meta name="description" content="一个可安装到安卓主屏幕、支持离线使用的轻量记事本。" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>随手记</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">离线可用 · 安卓可安装</p>
+          <h1>随手记</h1>
+          <p class="hero-copy">把灵感、待办和碎片想法都收进一个顺手的小记事本里。</p>
+        </div>
+        <button id="installButton" class="install-button hidden" type="button">安装到手机</button>
+      </header>
+
+      <main class="layout">
+        <section class="composer card">
+          <div class="section-head">
+            <h2 id="editorTitle">新建笔记</h2>
+            <button id="resetButton" class="ghost-button hidden" type="button">取消编辑</button>
+          </div>
+
+          <label class="field">
+            <span>标题</span>
+            <input id="titleInput" type="text" maxlength="80" placeholder="比如：周五要买的东西" />
+          </label>
+
+          <label class="field">
+            <span>内容</span>
+            <textarea
+              id="contentInput"
+              rows="8"
+              maxlength="5000"
+              placeholder="写下你的想法、计划，或者只是今天的一句心情。"
+            ></textarea>
+          </label>
+
+          <div class="composer-actions">
+            <label class="pin-toggle">
+              <input id="pinInput" type="checkbox" />
+              <span>置顶这条笔记</span>
+            </label>
+            <button id="saveButton" class="primary-button" type="button">保存笔记</button>
+          </div>
+        </section>
+
+        <section class="notes-panel card">
+          <div class="section-head">
+            <h2>我的笔记</h2>
+            <span id="noteCount" class="pill">0 条</span>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-field">
+              <input id="searchInput" type="search" placeholder="搜索标题或内容" />
+            </label>
+            <div class="filter-group" role="group" aria-label="笔记筛选">
+              <button class="filter-button active" data-filter="all" type="button">全部</button>
+              <button class="filter-button" data-filter="pinned" type="button">仅置顶</button>
+            </div>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <h3>还没有笔记</h3>
+            <p>先写下第一条内容吧，数据会保存在当前设备里。</p>
+          </div>
+
+          <ul id="notesList" class="notes-list" aria-live="polite"></ul>
+        </section>
+      </main>
+    </div>
+
+    <template id="noteTemplate">
+      <li class="note-card">
+        <article>
+          <div class="note-top">
+            <div>
+              <h3 class="note-title"></h3>
+              <p class="note-date"></p>
+            </div>
+            <span class="note-badge hidden">置顶</span>
+          </div>
+          <p class="note-content"></p>
+          <div class="note-actions">
+            <button class="ghost-button note-pin-button" type="button"></button>
+            <button class="ghost-button note-edit-button" type="button">编辑</button>
+            <button class="danger-button note-delete-button" type="button">删除</button>
+          </div>
+        </article>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

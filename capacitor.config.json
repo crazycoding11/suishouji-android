@@ -1,0 +1,8 @@
+{
+  "appId": "com.zhuyu.suishouji",
+  "appName": "随手记",
+  "webDir": "web",
+  "server": {
+    "androidScheme": "https"
+  }
+}
